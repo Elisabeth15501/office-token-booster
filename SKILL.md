@@ -4,7 +4,7 @@ slug: office-token-booster
 displayName: Office Token Booster
 description: "办公室 AI 提效助手 —— 既帮你做周报/会议纪要/数据分析/文档整理/PPT 大纲，又自动记下每次帮你省了多少 Token 和时间。执行与度量一体：做完任务顺手记一笔，省了多少一目了然。适用于办公生产力执行、AI 用量洞察、提效度量与自动化决策场景。| Office Token Booster: an office-productivity assistant that both performs tasks (weekly reports, meeting notes, data analysis, document digest, PPT outline) and automatically logs how many tokens/time you saved. Local-first, zero network, no API keys."
 summary: 办公提效助手——做任务 + 自动记账
-version: 1.0.8
+version: 1.0.9
 author: Elisabeth15501
 tags:
   - 办公生产力
@@ -24,14 +24,17 @@ triggers:
       - "帮我看看这周 AI 办公消耗了多少"
       - "我账本里记了多少 Token？"
       - "统计一下我这个月的 AI 用量"
-  - intent: efficiency_review
-    description: 基于账本 baseline 度量「用 AI 办公省了多少 Token / 时间」
+  - intent: efficiency_report
+    description: 基于账本 baseline 度量「用 AI 办公省了多少 Token / 时间」，并生成提效 / 用量可视化报告（HTML / 图表）
     examples:
       - "生成我的提效报告"
       - "用 AI 办公帮我省了多少？"
       - "我这个月提效怎么样？"
       - "做个周度提效汇总"
       - "做个办公提效复盘"
+      - "生成一份 Token 用量报告"
+      - "把我的 AI 用量做成图表"
+      - "给我出个提效 HTML 报告"
   - intent: task_diagnosis
     description: 追问哪个任务最费 / 最省 Token、最该自动化
     examples:
@@ -39,12 +42,6 @@ triggers:
       - "哪个任务最省时间？"
       - "哪种办公任务最该自动化？"
       - "什么任务 AI 帮我最多？"
-  - intent: report_visualization
-    description: 生成 Token 用量 / 提效的可视化报告（HTML / 图表）
-    examples:
-      - "生成一份 Token 用量报告"
-      - "把我的 AI 用量做成图表"
-      - "给我出个提效 HTML 报告"
   - intent: task_execution
     description: 直接帮你做办公任务并生成可交付物（周报/纪要/数据分析/文档整理/PPT 大纲），执行后自动建议记账
     examples:
@@ -56,7 +53,6 @@ triggers:
   - intent: import_bookkeeping
     description: 自然语言记账，或接入宿主用量事件（若宿主提供）
     examples:
-      - "记一笔：写周报花了 1800 token"
       - "记一笔：写周报花了 1800 token"
       - "我刚写完周报，用 AI 花了 1800 token"
 non_triggers:

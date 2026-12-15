@@ -4,6 +4,36 @@
 
 ---
 
+## v1.0.9 — P2 可选优化落地（triggers 收敛 / 发布工作流说明 / 内容合规核验）（2026-12-16）
+
+按安全优化方案 v2 的 **P2 可选优化项** 落地，无代码逻辑变更。
+
+### triggers 收敛（IMA-TRIGGER-001）
+
+- `SKILL.md` frontmatter `triggers` 由 6 条合并为 **5 条**（满足 ima 平台 ≤5 上限）：`efficiency_review` 与 `report_visualization` 合并为 `efficiency_report`（原两组示例全部保留）；顺带删除 `import_bookkeeping` 下的一条重复示例。
+
+### 发布工作流说明（README 合规节）
+
+- README「合规」节新增「发布工作流」条目：发布前先 `git archive HEAD` 导出干净副本，再用 `tools/build_otb_zip.py` 打发布包，避免直接 `publish .` 带入 `.gitignore` / `.clawhubignore` / `.github` 等封禁项（FORB-001）。
+
+### 内容合规核验
+
+- 复核 `docs/token-skill-competitive-analysis-v2.md`：当前已不含敏感字面量（措辞为「CLI 输出代理层过滤」），无需修改。
+
+---
+
+## v1.0.8 — 安全优化 P0 + P1 修复（frontmatter 补字段 / requires 声明 / AST 豁免）（2026-10-16）
+
+按安全优化方案 v2 的 **P0 + P1** 项落地（声明侧修正，零代码行为变更）。
+
+- **P0 FM-002**：`SKILL.md` frontmatter 补全 `slug: office-token-booster` / `displayName: Office Token Booster` / `summary`。
+- **P0 AST-IMPORT-001**：`tests/test_security_preflight.py` 的 `# gate: allow` 豁免注释改为与调用同行（`ast.get_source_segment()` 会剥离行尾注释）。
+- **P1 META-MISMATCH-001**：`SKILL.md` frontmatter 顶层新增 `requires: [python3]`。
+- `config.yaml` 版本同步 1.0.7 → 1.0.8。
+- 验证：ClawHub gate **PASS**（0 blockers / 0 warnings）；`pytest` 215 passed；`security_preflight` EXIT=0。
+
+---
+
 ## v1.0.7 — 安全优化方案 P1 落地（声明对齐 / 触发面收敛 / 语言政策 / 供应链上界）（2026-10-11）
 
 按 ClawHub 安全审计报告归并出的 **P1 项**落地。**全部为声明侧修正，零代码行为变更**（仅 1 处类型字典别名收敛 + 配套测试，见下）。
