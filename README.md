@@ -137,7 +137,7 @@ office-token-booster/
 - **发布期动作外置**：GitHub Pages 静态站点部署、技能市场上传均为仓库所有者的**发布流程**，在**技能运行之外**完成，**不进入技能运行路径**，不构成运行期外联。
 - 唯一的「外部交互」是可选的**宿主用量只读**接入：仅读取本机宿主指定目录，上传、不外发，且可关闭（见 `--import-host` / `host_cost`）。
 - **发布工作流**：发布前先 `git archive HEAD` 导出干净副本，再用 `tools/build_otb_zip.py` 打发布包；切勿直接 `publish .` 仓库目录（会带入 `.gitignore` / `.clawhubignore` / `.github` 等封禁项）。
-- MIT 协议，自研代码，可自由学习 / 修改 / 再分发。
+- MIT + NO CLAUDE（MITNC-1.0）协议，自研代码，可自由学习 / 修改 / 再分发；仅排除 Anthropic 及其关联方、Claude 产品与爬虫（见 [LICENSE](LICENSE) 第 2 节）。
 
 ## 语言说明（Language）
 

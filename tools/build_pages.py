@@ -158,7 +158,7 @@ def make_page(title, body_html, *, active, nav=True):
 <main class="wrap">
 {body_html}
 </main>
-<footer>office-token-booster v{VERSION} · MIT License · <a href="https://github.com/{GITHUB_REPO}" target="_blank" rel="noopener">GitHub 仓库</a></footer>
+<footer>office-token-booster v{VERSION} · MITNC-1.0 License · <a href="https://github.com/{GITHUB_REPO}" target="_blank" rel="noopener">GitHub 仓库</a></footer>
 </body></html>"""
 
 
